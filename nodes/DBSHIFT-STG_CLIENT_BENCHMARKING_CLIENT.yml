@@ -1,0 +1,1312 @@
+fileVersion: 1
+id: b9086330-7d67-482e-9a5b-851d86d45273
+name: STG_CLIENT_BENCHMARKING_CLIENT
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: |-
+      BEGIN
+      UPDATE Alliant_DW.dbo.dw_client_benchmarking_client d
+      SET
+          dw_client_id = s.dw_client_id,
+          dw_client_master_id = s.dw_client_master_id,
+          dw_policy_id = s.dw_policy_id,
+          dw_structure_id = s.dw_structure_id,
+          dw_company_id_issuing = s.dw_company_id_issuing,
+          dw_company_id_billing = s.dw_company_id_billing,
+          dw_date_id_effective_date = s.dw_date_id_effective_date,
+          dw_date_id_expiration_date = s.dw_date_id_expiration_date,
+          policy_number = s.policy_number,
+          policy_name = s.policy_name,
+          policy_type = s.policy_type,
+          policy_type_code = s.policy_type_code,
+          line_status_code = s.line_status_code,
+          line_type = s.line_type,
+          line_type_code = s.line_type_code,
+          policy_effective_date = s.policy_effective_date,
+          policy_expiration_date = s.policy_expiration_date,
+          billed_commission = s.billed_commission,
+          billed_premium = s.billed_premium,
+          employee_count = s.employee_count,
+          employee_count_california = s.employee_count_california,
+          employee_count_united_states = s.employee_count_united_states,
+          employee_count_global = s.employee_count_global,
+          employee_domestic_us_flag = s.employee_domestic_us_flag,
+          employee_global_flag = s.employee_global_flag,
+          total_revenue = s.total_revenue,
+          total_client_assets = s.total_client_assets,
+          private_or_public = s.private_or_public,
+          market_cap = s.market_cap,
+          public_float = s.public_float,
+          ipo = s.ipo,
+          effective_date_financial_package_program = s.effective_date_financial_package_program,
+          fig_client_type1 = s.fig_client_type1,
+          fig_client_type2 = s.fig_client_type2,
+          fig_client_type3 = s.fig_client_type3,
+          aum_discretionary = s.aum_discretionary,
+          aum_non_discretionary = s.aum_non_discretionary,
+          primary_investment_strategy = s.primary_investment_strategy,
+          investment_strategy2 = s.investment_strategy2,
+          investment_strategy3 = s.investment_strategy3,
+          investment_strategy4 = s.investment_strategy4,
+          investment_strategy5 = s.investment_strategy5,
+          investment_strategy6 = s.investment_strategy6,
+          investment_strategy7 = s.investment_strategy7,
+          investment_strategy_notes = s.investment_strategy_notes,
+          assets_under_management = s.assets_under_management,
+          fund_structure = s.fund_structure,
+          developers_flag = s.developers_flag,
+          single_fam = s.single_fam,
+          number_of_reps = s.number_of_reps,
+          assets_under_advisement = s.assets_under_advisement,
+          bank_assets = s.bank_assets,
+          non_bank_lenders = s.non_bank_lenders,
+          mortgage_origination = s.mortgage_origination,
+          mortgage_reit_assets = s.mortgage_reit_assets,
+          amps_merger_and_acquisitions1 = s.amps_merger_and_acquisitions1,
+          amps_merger_and_acquisitions2 = s.amps_merger_and_acquisitions2,
+          amps_merger_and_acquisitions3 = s.amps_merger_and_acquisitions3,
+          number_of_professionals = s.number_of_professionals,
+          privacy_reports = s.privacy_reports,
+          erisa_plan_assets = s.erisa_plan_assets,
+          private_equity_sponsor_flag = s.private_equity_sponsor_flag,
+          employer_securities_in_plan_assets = s.employer_securities_in_plan_assets,
+          esop_flag = s.esop_flag,
+          source_system_policy_id = s.source_system_policy_id,
+          source_system_policy_type_id = s.source_system_policy_type_id,
+          source_system_custom_form_screen_id = s.source_system_custom_form_screen_id,
+          source_system_line_type_id = s.source_system_line_type_id,
+          source_system_issuing_company_id = s.source_system_issuing_company_id,
+          source_system_billing_company_id = s.source_system_billing_company_id,
+          source_system_original_policy_id = s.source_system_original_policy_id,
+          dw_date_updated = CURRENT_TIMESTAMP(),
+          dw_update_user = 'SYSTEM'
+      FROM Alliant_DW.dbo.dw_client_benchmarking_client_staging s
+      WHERE
+          -- Join condition
+          s.source_system_client_id = d.source_system_client_id
+          AND s.source_system_policy_line_id = d.source_system_policy_line_id
+          -- Filter condition to avoid updating newly created rows
+          AND d.dw_date_created <> CURRENT_TIMESTAMP()
+          -- Change detection logic
+          AND (
+              IFNULL(d.dw_source_system_id, -1) <> IFNULL(s.dw_source_system_id, -1)
+              OR IFNULL(d.dw_client_id, -1) <> IFNULL(s.dw_client_id, -1)
+              OR IFNULL(d.dw_client_master_id, -1) <> IFNULL(s.dw_client_master_id, -1)
+              OR IFNULL(d.dw_policy_id, -1) <> IFNULL(s.dw_policy_id, -1)
+              OR IFNULL(d.dw_structure_id, -1) <> IFNULL(s.dw_structure_id, -1)
+              OR IFNULL(d.dw_company_id_issuing, -1) <> IFNULL(s.dw_company_id_issuing, -1)
+              OR IFNULL(d.dw_company_id_billing, -1) <> IFNULL(s.dw_company_id_billing, -1)
+              OR IFNULL(d.dw_date_id_effective_date, -1) <> IFNULL(s.dw_date_id_effective_date, -1)
+              OR IFNULL(d.dw_date_id_expiration_date, -1) <> IFNULL(s.dw_date_id_expiration_date, -1)
+              OR IFNULL(d.policy_number, '-1') <> IFNULL(s.policy_number, '-1')
+              OR IFNULL(d.policy_name, '-1') <> IFNULL(s.policy_name, '-1')
+              OR IFNULL(d.policy_type, '-1') <> IFNULL(s.policy_type, '-1')
+              OR IFNULL(d.policy_type_code, '-1') <> IFNULL(s.policy_type_code, '-1')
+              OR IFNULL(d.line_status_code, '-1') <> IFNULL(s.line_status_code, '-1')
+              OR IFNULL(d.line_type, '-1') <> IFNULL(s.line_type, '-1')
+              OR IFNULL(d.line_type_code, '-1') <> IFNULL(s.line_type_code, '-1')
+              OR IFNULL(d.policy_effective_date, '1900-01-01') <> IFNULL(s.policy_effective_date, '1900-01-01')
+              OR IFNULL(d.policy_expiration_date, '1900-01-01') <> IFNULL(s.policy_expiration_date, '1900-01-01')
+              OR IFNULL(d.billed_commission, -1) <> IFNULL(s.billed_commission, -1)
+              OR IFNULL(d.billed_premium, -1) <> IFNULL(s.billed_premium, -1)
+              OR IFNULL(d.employee_count, -1) <> IFNULL(s.employee_count, -1)
+              OR IFNULL(d.employee_count_california, -1) <> IFNULL(s.employee_count_california, -1)
+              OR IFNULL(d.employee_count_united_states, -1) <> IFNULL(s.employee_count_united_states, -1)
+              OR IFNULL(d.employee_count_global, -1) <> IFNULL(s.employee_count_global, -1)
+              OR IFNULL(d.employee_domestic_us_flag, '') <> IFNULL(s.employee_domestic_us_flag, '')
+              OR IFNULL(d.employee_global_flag, '') <> IFNULL(s.employee_global_flag, '')
+              OR IFNULL(d.total_revenue, -1) <> IFNULL(s.total_revenue, -1)
+              OR IFNULL(d.total_client_assets, -1) <> IFNULL(s.total_client_assets, -1)
+              OR IFNULL(d.private_or_public, '-1') <> IFNULL(s.private_or_public, '-1')
+              OR IFNULL(d.market_cap, -1) <> IFNULL(s.market_cap, -1)
+              OR IFNULL(d.public_float, -1) <> IFNULL(s.public_float, -1)
+              OR IFNULL(d.ipo, -1) <> IFNULL(s.ipo, -1)
+              OR IFNULL(d.effective_date_financial_package_program, '1900-01-01') <> IFNULL(s.effective_date_financial_package_program, '1900-01-01')
+              OR IFNULL(d.fig_client_type1, '-1') <> IFNULL(s.fig_client_type1, '-1')
+              OR IFNULL(d.fig_client_type2, '-1') <> IFNULL(s.fig_client_type2, '-1')
+              OR IFNULL(d.fig_client_type3, '-1') <> IFNULL(s.fig_client_type3, '-1')
+              OR IFNULL(d.aum_discretionary, -1) <> IFNULL(s.aum_discretionary, -1)
+              OR IFNULL(d.aum_non_discretionary, -1) <> IFNULL(s.aum_non_discretionary, -1)
+              OR IFNULL(d.primary_investment_strategy, '-1') <> IFNULL(s.primary_investment_strategy, '-1')
+              OR IFNULL(d.investment_strategy2, '-1') <> IFNULL(s.investment_strategy2, '-1')
+              OR IFNULL(d.investment_strategy3, '-1') <> IFNULL(s.investment_strategy3, '-1')
+              OR IFNULL(d.investment_strategy4, '-1') <> IFNULL(s.investment_strategy4, '-1')
+              OR IFNULL(d.investment_strategy5, '-1') <> IFNULL(s.investment_strategy5, '-1')
+              OR IFNULL(d.investment_strategy6, '-1') <> IFNULL(s.investment_strategy6, '-1')
+              OR IFNULL(d.investment_strategy7, '-1') <> IFNULL(s.investment_strategy7, '-1')
+              OR IFNULL(d.investment_strategy_notes, '-1') <> IFNULL(s.investment_strategy_notes, '-1')
+              OR IFNULL(d.assets_under_management, -1) <> IFNULL(s.assets_under_management, -1)
+              OR IFNULL(d.fund_structure, '-1') <> IFNULL(s.fund_structure, '-1')
+              OR IFNULL(d.developers_flag, '') <> IFNULL(s.developers_flag, '')
+              OR IFNULL(d.single_fam, '-1') <> IFNULL(s.single_fam, '-1')
+              OR IFNULL(d.number_of_reps, -1) <> IFNULL(s.number_of_reps, -1)
+              OR IFNULL(d.assets_under_advisement, -1) <> IFNULL(s.assets_under_advisement, -1)
+              OR IFNULL(d.bank_assets, -1) <> IFNULL(s.bank_assets, -1)
+              OR IFNULL(d.non_bank_lenders, -1) <> IFNULL(s.non_bank_lenders, -1)
+              OR IFNULL(d.mortgage_origination, -1) <> IFNULL(s.mortgage_origination, -1)
+              OR IFNULL(d.mortgage_reit_assets, -1) <> IFNULL(s.mortgage_reit_assets, -1)
+              OR IFNULL(d.amps_merger_and_acquisitions1, '-1') <> IFNULL(s.amps_merger_and_acquisitions1, '-1')
+              OR IFNULL(d.amps_merger_and_acquisitions2, '-1') <> IFNULL(s.amps_merger_and_acquisitions2, '-1')
+              OR IFNULL(d.amps_merger_and_acquisitions3, '-1') <> IFNULL(s.amps_merger_and_acquisitions3, '-1')
+              OR IFNULL(d.number_of_professionals, -1) <> IFNULL(s.number_of_professionals, -1)
+              OR IFNULL(d.privacy_reports, -1) <> IFNULL(s.privacy_reports, -1)
+              OR IFNULL(d.erisa_plan_assets, -1) <> IFNULL(s.erisa_plan_assets, -1)
+              OR IFNULL(d.private_equity_sponsor_flag, '') <> IFNULL(s.private_equity_sponsor_flag, '')
+              OR IFNULL(d.employer_securities_in_plan_assets, -1) <> IFNULL(s.employer_securities_in_plan_assets, -1)
+              OR IFNULL(d.esop_flag, '') <> IFNULL(s.esop_flag, '')
+              OR IFNULL(d.source_system_policy_id, -1) <> IFNULL(s.source_system_policy_id, -1)
+              OR IFNULL(d.source_system_policy_type_id, -1) <> IFNULL(s.source_system_policy_type_id, -1)
+              OR IFNULL(d.source_system_custom_form_screen_id, -1) <> IFNULL(s.source_system_custom_form_screen_id, -1)
+              OR IFNULL(d.source_system_line_type_id, -1) <> IFNULL(s.source_system_line_type_id, -1)
+              OR IFNULL(d.source_system_issuing_company_id, -1) <> IFNULL(s.source_system_issuing_company_id, -1)
+              OR IFNULL(d.source_system_billing_company_id, -1) <> IFNULL(s.source_system_billing_company_id, -1)
+              OR IFNULL(d.source_system_original_policy_id, -1) <> IFNULL(s.source_system_original_policy_id, -1)
+          );
+
+      UPDATE Alliant_DW.dbo.dw_client_benchmarking_client
+      		SET dw_date_deleted = current_timestamp()
+      			, dw_date_updated = current_timestamp()
+      			, dw_update_user = 'SYSTEM'
+      		FROM Alliant_DW.dbo.dw_client_benchmarking_client cbc
+      		LEFT OUTER JOIN Alliant_DW.dbo.dw_client_benchmarking_client_staging stg ON stg.source_system_client_id = cbc.source_system_client_id
+      				AND stg.source_system_policy_line_id = cbc.source_system_policy_line_id
+      		WHERE stg.dw_client_benchmarking_client_staging_id IS NULL
+      		AND cbc.dw_date_deleted IS NULL;
+      END;
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ALLIANT_DW
+  deployEnabled: true
+  description: Stage node for client benchmarking data with new records filtering
+  isMultisource: false
+  locationName: DBSHIFT
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 1990b4e2-2e06-4ef5-9bf6-b19f9a39ee5e
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_SOURCE_SYSTEM_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 1990b4e2-2e06-4ef5-9bf6-b19f9a39ee5e
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_SOURCE_SYSTEM_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: dbc3b30c-1afd-44a7-a14e-48c6d93807ec
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_CLIENT_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: dbc3b30c-1afd-44a7-a14e-48c6d93807ec
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_CLIENT_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: eae13c94-c96f-453a-895f-bac70e9ee81f
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_CLIENT_MASTER_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: eae13c94-c96f-453a-895f-bac70e9ee81f
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_CLIENT_MASTER_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5a5e99d1-4368-4ee0-936a-9c6e7a173593
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_POLICY_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 5a5e99d1-4368-4ee0-936a-9c6e7a173593
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_POLICY_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 79cdfc64-c3d3-4b3a-86ed-d22021c5c212
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_STRUCTURE_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 79cdfc64-c3d3-4b3a-86ed-d22021c5c212
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_STRUCTURE_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 46df696a-2ab0-437b-8c1f-cfc0544fa93c
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_COMPANY_ID_ISSUING
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 46df696a-2ab0-437b-8c1f-cfc0544fa93c
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_COMPANY_ID_ISSUING
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4b05284f-37a8-4eb5-886f-ec04606f1ec1
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_COMPANY_ID_BILLING
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4b05284f-37a8-4eb5-886f-ec04606f1ec1
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_COMPANY_ID_BILLING
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3af1cc36-9961-4237-8318-3d25e7541864
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_DATE_ID_EFFECTIVE_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 3af1cc36-9961-4237-8318-3d25e7541864
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_DATE_ID_EFFECTIVE_DATE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c37e1478-1a51-481c-b6ab-e5da64bfdce5
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: DW_DATE_ID_EXPIRATION_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c37e1478-1a51-481c-b6ab-e5da64bfdce5
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DW_DATE_ID_EXPIRATION_DATE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 912c8db8-ec26-44ae-bef6-b982fb9cfd29
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: POLICY_NUMBER
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 912c8db8-ec26-44ae-bef6-b982fb9cfd29
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.POLICY_NUMBER
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 0f11a1b7-c464-4a20-aa48-fbc947a775e3
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: POLICY_NAME
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 0f11a1b7-c464-4a20-aa48-fbc947a775e3
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.POLICY_NAME
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4c629b0e-f7f9-4853-a2d7-4ce4fdaa56c1
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: POLICY_TYPE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4c629b0e-f7f9-4853-a2d7-4ce4fdaa56c1
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.POLICY_TYPE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c0232589-25e9-4780-af17-f2b311d6e1a4
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: POLICY_TYPE_CODE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c0232589-25e9-4780-af17-f2b311d6e1a4
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.POLICY_TYPE_CODE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: db01b0f6-9b09-4e90-8ade-280ead4a9549
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: LINE_STATUS_CODE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: db01b0f6-9b09-4e90-8ade-280ead4a9549
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.LINE_STATUS_CODE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 6ae288ea-2b67-4583-8d7d-c4c27186688e
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: LINE_TYPE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 6ae288ea-2b67-4583-8d7d-c4c27186688e
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.LINE_TYPE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3f7ce63e-df76-4c02-8be3-a3ac90e0672a
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: LINE_TYPE_CODE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 3f7ce63e-df76-4c02-8be3-a3ac90e0672a
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.LINE_TYPE_CODE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: bac4e46f-82e8-457c-8606-3eebc90c6c3f
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: DATE
+        description: ""
+        name: POLICY_EFFECTIVE_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: bac4e46f-82e8-457c-8606-3eebc90c6c3f
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.POLICY_EFFECTIVE_DATE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3c02a66f-0325-4b3c-a918-3c08f944da94
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: DATE
+        description: ""
+        name: POLICY_EXPIRATION_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 3c02a66f-0325-4b3c-a918-3c08f944da94
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.POLICY_EXPIRATION_DATE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 86bb1db5-d5c3-48b3-ba8e-83c15975b849
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: BILLED_COMMISSION
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 86bb1db5-d5c3-48b3-ba8e-83c15975b849
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.BILLED_COMMISSION
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 9f63e56b-4bd2-479b-a8b7-c34a32f24a87
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: BILLED_PREMIUM
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 9f63e56b-4bd2-479b-a8b7-c34a32f24a87
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.BILLED_PREMIUM
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4d69662c-dbb8-4df0-a0ca-db5010adcd72
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: EMPLOYEE_COUNT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4d69662c-dbb8-4df0-a0ca-db5010adcd72
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYEE_COUNT
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 51371a3e-61e6-42ea-a160-6de8aa123cfd
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: EMPLOYEE_COUNT_CALIFORNIA
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 51371a3e-61e6-42ea-a160-6de8aa123cfd
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYEE_COUNT_CALIFORNIA
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 7013c74f-a108-4075-9e6b-43d7af779ed5
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: EMPLOYEE_COUNT_UNITED_STATES
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 7013c74f-a108-4075-9e6b-43d7af779ed5
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYEE_COUNT_UNITED_STATES
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e785d668-ef4f-4343-b6f4-02dbfa35efba
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: EMPLOYEE_COUNT_GLOBAL
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e785d668-ef4f-4343-b6f4-02dbfa35efba
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYEE_COUNT_GLOBAL
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 44f6c047-12c8-491a-a974-f8612165c8b2
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: BOOLEAN
+        description: ""
+        name: EMPLOYEE_DOMESTIC_US_FLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 44f6c047-12c8-491a-a974-f8612165c8b2
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYEE_DOMESTIC_US_FLAG
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 0e502917-ffc2-49dc-9996-6cb2ea7b62c1
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: BOOLEAN
+        description: ""
+        name: EMPLOYEE_GLOBAL_FLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 0e502917-ffc2-49dc-9996-6cb2ea7b62c1
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYEE_GLOBAL_FLAG
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ff46a99d-a1ab-4507-a59d-0d48c22f0fd2
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: TOTAL_REVENUE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: ff46a99d-a1ab-4507-a59d-0d48c22f0fd2
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.TOTAL_REVENUE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 11494309-52c7-47c3-8973-f45e87f922e1
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: TOTAL_CLIENT_ASSETS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 11494309-52c7-47c3-8973-f45e87f922e1
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.TOTAL_CLIENT_ASSETS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 1783b6ed-0b7f-4408-93e8-ace7e2b94b67
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: PRIVATE_OR_PUBLIC
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 1783b6ed-0b7f-4408-93e8-ace7e2b94b67
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.PRIVATE_OR_PUBLIC
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8bde7bdc-b251-4010-81cc-f8057d7e373f
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: MARKET_CAP
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 8bde7bdc-b251-4010-81cc-f8057d7e373f
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.MARKET_CAP
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: d0a19629-4967-4648-87a8-17188801dd57
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: PUBLIC_FLOAT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: d0a19629-4967-4648-87a8-17188801dd57
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.PUBLIC_FLOAT
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: f8302d73-c504-40cc-927c-6f7ed4630769
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: IPO
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: f8302d73-c504-40cc-927c-6f7ed4630769
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.IPO
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 2b88837c-b57f-436e-9e8b-864831160013
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: DATE
+        description: ""
+        name: EFFECTIVE_DATE_FINANCIAL_PACKAGE_PROGRAM
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 2b88837c-b57f-436e-9e8b-864831160013
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EFFECTIVE_DATE_FINANCIAL_PACKAGE_PROGRAM
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4b85ceda-5019-4957-8301-1babf23eb251
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: FIG_CLIENT_TYPE1
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4b85ceda-5019-4957-8301-1babf23eb251
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.FIG_CLIENT_TYPE1
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c2afe672-e4d5-4501-bf68-8c8e77a61e55
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: FIG_CLIENT_TYPE2
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c2afe672-e4d5-4501-bf68-8c8e77a61e55
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.FIG_CLIENT_TYPE2
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3a22b25a-1ad3-4563-bf02-5269ec227620
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: FIG_CLIENT_TYPE3
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 3a22b25a-1ad3-4563-bf02-5269ec227620
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.FIG_CLIENT_TYPE3
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: d290a79b-3950-46aa-96b3-affb6e8170bd
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: AUM_DISCRETIONARY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: d290a79b-3950-46aa-96b3-affb6e8170bd
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.AUM_DISCRETIONARY
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: df1c7994-a30c-4adc-867b-97db49be6416
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: AUM_NON_DISCRETIONARY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: df1c7994-a30c-4adc-867b-97db49be6416
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.AUM_NON_DISCRETIONARY
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8cc2deb2-7904-44e1-afbc-9124d1fd2406
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: PRIMARY_INVESTMENT_STRATEGY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 8cc2deb2-7904-44e1-afbc-9124d1fd2406
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.PRIMARY_INVESTMENT_STRATEGY
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4d98591f-c095-46e2-806f-f6a67c9619b3
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY2
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4d98591f-c095-46e2-806f-f6a67c9619b3
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY2
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 63b131fe-a8f6-4d1e-b265-f940706be5e5
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY3
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 63b131fe-a8f6-4d1e-b265-f940706be5e5
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY3
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: d2d0f64a-6e34-43cb-b32e-052f90f85fe4
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY4
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: d2d0f64a-6e34-43cb-b32e-052f90f85fe4
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY4
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5de49cf9-e346-4c91-8ada-59403f5d42a7
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY5
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 5de49cf9-e346-4c91-8ada-59403f5d42a7
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY5
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 49778d11-1dd6-4be7-afa1-ab5d7c1469bb
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY6
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 49778d11-1dd6-4be7-afa1-ab5d7c1469bb
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY6
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8313a08d-162c-4d18-a1a4-c15744ed5127
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY7
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 8313a08d-162c-4d18-a1a4-c15744ed5127
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY7
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 53a86649-fd43-4797-aef1-57c2c70244f0
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: INVESTMENT_STRATEGY_NOTES
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 53a86649-fd43-4797-aef1-57c2c70244f0
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.INVESTMENT_STRATEGY_NOTES
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c1abb1ff-b361-44d6-997f-dedbcf13ec38
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: ASSETS_UNDER_MANAGEMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c1abb1ff-b361-44d6-997f-dedbcf13ec38
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.ASSETS_UNDER_MANAGEMENT
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 467b4ff7-f2d3-4ac3-b597-74e0b8fcde1d
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: FUND_STRUCTURE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 467b4ff7-f2d3-4ac3-b597-74e0b8fcde1d
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.FUND_STRUCTURE
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 54a305f7-f3d3-4770-9063-a9ed1871ee66
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: BOOLEAN
+        description: ""
+        name: DEVELOPERS_FLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 54a305f7-f3d3-4770-9063-a9ed1871ee66
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.DEVELOPERS_FLAG
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4f7cf687-1c4f-4f16-869a-36cf2baa1810
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SINGLE_FAM
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4f7cf687-1c4f-4f16-869a-36cf2baa1810
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SINGLE_FAM
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5f35a667-e833-4598-9838-ebd26e51983f
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: NUMBER_OF_REPS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 5f35a667-e833-4598-9838-ebd26e51983f
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.NUMBER_OF_REPS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 7b0f508f-7ae6-4858-aab0-098d0c810071
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: ASSETS_UNDER_ADVISEMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 7b0f508f-7ae6-4858-aab0-098d0c810071
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.ASSETS_UNDER_ADVISEMENT
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 78199c99-2753-4a7e-adfd-efa964328b6e
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: BANK_ASSETS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 78199c99-2753-4a7e-adfd-efa964328b6e
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.BANK_ASSETS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: d0414316-3105-40e4-9b87-9f3645266a87
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: NON_BANK_LENDERS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: d0414316-3105-40e4-9b87-9f3645266a87
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.NON_BANK_LENDERS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c94e2056-4ddb-4ccb-901f-e7f68703c0cc
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: MORTGAGE_ORIGINATION
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c94e2056-4ddb-4ccb-901f-e7f68703c0cc
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.MORTGAGE_ORIGINATION
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: fcad2b65-dba9-4e0b-86af-53fbafde1573
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: MORTGAGE_REIT_ASSETS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: fcad2b65-dba9-4e0b-86af-53fbafde1573
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.MORTGAGE_REIT_ASSETS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 60d608b8-e626-4106-a494-cb2cf50a6a0f
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: AMPS_MERGER_AND_ACQUISITIONS1
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 60d608b8-e626-4106-a494-cb2cf50a6a0f
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.AMPS_MERGER_AND_ACQUISITIONS1
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e1672d35-5fb3-4749-9bd0-999eaca7fa38
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: AMPS_MERGER_AND_ACQUISITIONS2
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e1672d35-5fb3-4749-9bd0-999eaca7fa38
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.AMPS_MERGER_AND_ACQUISITIONS2
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: bb1f67c7-6a07-4c13-b287-082d0a858fc8
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: AMPS_MERGER_AND_ACQUISITIONS3
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: bb1f67c7-6a07-4c13-b287-082d0a858fc8
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.AMPS_MERGER_AND_ACQUISITIONS3
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: dd4b7ccc-cd73-4656-8348-b6328f990002
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: NUMBER_OF_PROFESSIONALS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: dd4b7ccc-cd73-4656-8348-b6328f990002
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.NUMBER_OF_PROFESSIONALS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: acd2613c-ceb9-46fa-bdfb-466b3ccba917
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: PRIVACY_REPORTS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: acd2613c-ceb9-46fa-bdfb-466b3ccba917
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.PRIVACY_REPORTS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5c33b846-f7e5-4a57-8e9d-60432717660a
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: ERISA_PLAN_ASSETS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 5c33b846-f7e5-4a57-8e9d-60432717660a
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.ERISA_PLAN_ASSETS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e4a0d0d6-f674-4aca-8ea3-49b459669485
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: BOOLEAN
+        description: ""
+        name: PRIVATE_EQUITY_SPONSOR_FLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e4a0d0d6-f674-4aca-8ea3-49b459669485
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.PRIVATE_EQUITY_SPONSOR_FLAG
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 2b4aaf73-54f0-48f1-afe6-2ced01fbe52c
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: EMPLOYER_SECURITIES_IN_PLAN_ASSETS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 2b4aaf73-54f0-48f1-afe6-2ced01fbe52c
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.EMPLOYER_SECURITIES_IN_PLAN_ASSETS
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 349534bb-d2ed-4b1a-8e4c-7a50e2cad719
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: BOOLEAN
+        description: ""
+        name: ESOP_FLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 349534bb-d2ed-4b1a-8e4c-7a50e2cad719
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.ESOP_FLAG
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e6ce6b1d-8c41-49ec-89ff-6024d618e186
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_CLIENT_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e6ce6b1d-8c41-49ec-89ff-6024d618e186
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_CLIENT_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 74115f56-8a49-4e43-804f-88247b0d08fc
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_POLICY_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 74115f56-8a49-4e43-804f-88247b0d08fc
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_POLICY_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3c4485fc-72b3-49f4-a5dd-8bcbed5ae7d4
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_POLICY_LINE_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 3c4485fc-72b3-49f4-a5dd-8bcbed5ae7d4
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_POLICY_LINE_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 739d5426-16b0-4401-95b1-d8cd9c2d3dd1
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_POLICY_TYPE_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 739d5426-16b0-4401-95b1-d8cd9c2d3dd1
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_POLICY_TYPE_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 109413d2-01ab-4153-9d77-95da30781378
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_CUSTOM_FORM_SCREEN_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 109413d2-01ab-4153-9d77-95da30781378
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_CUSTOM_FORM_SCREEN_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 75e77174-90cb-4aee-9778-a6b5dac71ba6
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_LINE_TYPE_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 75e77174-90cb-4aee-9778-a6b5dac71ba6
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_LINE_TYPE_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5fb0eef0-ec8b-46ad-8699-3539b03ca2f4
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_ISSUING_COMPANY_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 5fb0eef0-ec8b-46ad-8699-3539b03ca2f4
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_ISSUING_COMPANY_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 748ae473-c969-427d-ade2-35156319de86
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_BILLING_COMPANY_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 748ae473-c969-427d-ade2-35156319de86
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_BILLING_COMPANY_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e208e5dd-f0f2-4847-b2e5-59c25acf3e8b
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: SOURCE_SYSTEM_ORIGINAL_POLICY_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e208e5dd-f0f2-4847-b2e5-59c25acf3e8b
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: S.SOURCE_SYSTEM_ORIGINAL_POLICY_ID
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 235746a9-5e0b-4a58-84ae-5eeef54888b8
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        name: DW_DATE_CREATED
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 235746a9-5e0b-4a58-84ae-5eeef54888b8
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: CURRENT_TIMESTAMP()
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 148f0c17-05a4-45f5-9d1f-7243c405ef35
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: DW_CREATE_USER
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 148f0c17-05a4-45f5-9d1f-7243c405ef35
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: "'{{parameters.user}}'"
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4fee872e-6572-43ef-bde0-0c152ea5c590
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        name: DW_DATE_UPDATED
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4fee872e-6572-43ef-bde0-0c152ea5c590
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: CURRENT_TIMESTAMP()
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: fbb08a9a-c8b6-47db-8949-cefabe70b7f2
+          stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        name: DW_UPDATE_USER
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: fbb08a9a-c8b6-47db-8949-cefabe70b7f2
+                stepCounter: b9086330-7d67-482e-9a5b-851d86d45273
+            transform: "'{{parameters.user}}'"
+    cteString: ""
+    description: ""
+    destinationName: ""
+    enabledColumnTestIDs: []
+    materializationOption: ""
+    sourceMapping:
+      - aliases:
+          D: e8524ee7-233f-4b57-852d-3a90aaba5f34
+          S: faf7c422-54e1-4d1b-a4ff-c05267f65e1e
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: DBSHIFT
+            nodeName: DW_CLIENT_BENCHMARKING_CLIENT
+          - locationName: DBSHIFT
+            nodeName: DW_CLIENT_BENCHMARKING_CLIENT_STAGING
+        join:
+          joinCondition: |-
+            FROM {{ ref('DBSHIFT', 'DW_CLIENT_BENCHMARKING_CLIENT_STAGING') }} S
+            LEFT OUTER JOIN {{ ref('DBSHIFT', 'DW_CLIENT_BENCHMARKING_CLIENT') }} D 
+                ON S.SOURCE_SYSTEM_CLIENT_ID = D.SOURCE_SYSTEM_CLIENT_ID
+                AND S.SOURCE_SYSTEM_POLICY_LINE_ID = D.SOURCE_SYSTEM_POLICY_LINE_ID
+            WHERE D.DW_CLIENT_BENCHMARKING_CLIENT_ID IS NULL
+        name: STG_CLIENT_BENCHMARKING_CLIENT
+        noLinkRefs: []
+  name: STG_CLIENT_BENCHMARKING_CLIENT
+  overrideSQL: false
+  schema: DBO
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node
